@@ -10,11 +10,13 @@ document.addEventListener("DOMContentLoaded", () => {
       navToggle.setAttribute("aria-expanded", String(isOpen));
     });
     navLinks.forEach((link) =>
-      link.addEventListener("click", () => navMenu.classList.remove("open"))
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      })
     );
   }
 
-  // Highlight du lien actif au scroll
   const sections = document.querySelectorAll("main section[id]");
   window.addEventListener("scroll", () => {
     const scrollPos = window.scrollY + 120;
@@ -28,9 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
         else link.classList.remove("active");
       }
     });
-  });
+  }, { passive: true });
 
-  // 2. Arène des arguments NIMBY (Onglets dynamiques)
+  // 2. Arène des arguments (7 enjeux)
   const arenaTabs = document.getElementById("arena-tabs");
   const arenaStage = document.getElementById("arena-stage");
 
@@ -74,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderArenaAxis(SITE_DATA.arenaAxes[0].id);
   }
 
-  // 3. Chronologie
+  // 3. Chronologie & 3 fronts ouverts
   const timelineEl = document.getElementById("timeline-container");
   if (timelineEl) {
     timelineEl.innerHTML = SITE_DATA.timeline.map((item) => `
@@ -82,6 +84,17 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="timeline-date">${item.date}</span>
         <h3>${item.title}</h3>
         <p>${item.desc}</p>
+      </article>
+    `).join("");
+  }
+
+  const frontsGrid = document.getElementById("fronts-grid");
+  if (frontsGrid && SITE_DATA.openFronts) {
+    frontsGrid.innerHTML = SITE_DATA.openFronts.map((f) => `
+      <article class="front-card">
+        <span class="front-tag">${f.tag}</span>
+        <h4>${f.title}</h4>
+        <p>${f.desc}</p>
       </article>
     `).join("");
   }
@@ -97,18 +110,37 @@ document.addEventListener("DOMContentLoaded", () => {
       (g) => g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)
     );
 
-    glossaryGrid.innerHTML = items.length
-      ? items.map((g) => `
-          <article class="glossary-card">
-            <h3>${g.term}</h3>
-            <p>${g.def}</p>
-          </article>
-        `).join("")
-      : `<p style="color:#52606d;">Aucun terme ne correspond à « ${query} ».</p>`;
+    if (items.length) {
+      glossaryGrid.innerHTML = items.map((g) => `
+        <article class="glossary-card">
+          <h3>${g.term}</h3>
+          <p>${g.def}</p>
+        </article>
+      `).join("");
+    } else {
+      const p = document.createElement("p");
+      p.style.color = "#52606d";
+      p.textContent = `Aucun terme ne correspond à « ${query} ».`;
+      glossaryGrid.replaceChildren(p);
+    }
   };
 
   if (glossarySearch) {
     glossarySearch.addEventListener("input", (e) => renderGlossary(e.target.value));
   }
   renderGlossary();
+
+  // 5. Citations sourcées (Annexe)
+  const citationsGrid = document.getElementById("citations-grid");
+  if (citationsGrid && SITE_DATA.citations) {
+    citationsGrid.innerHTML = SITE_DATA.citations.map((c) => `
+      <blockquote class="citation-card">
+        <p class="citation-quote">${c.quote}</p>
+        <footer class="citation-meta">
+          <strong>${c.source}</strong>
+          <span>${c.meaning}</span>
+        </footer>
+      </blockquote>
+    `).join("");
+  }
 });

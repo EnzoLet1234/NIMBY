@@ -126,8 +126,8 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
-  max-width: 900px;
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  max-width: 920px;
   margin-bottom: 1.25rem;
 }
 
@@ -140,9 +140,9 @@
 }
 
 .hero-lead {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: var(--text-muted);
-  max-width: 680px;
+  max-width: 740px;
   margin-bottom: 2rem;
 }
 
@@ -150,7 +150,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
 }
 
 /* Sections */
@@ -163,7 +163,7 @@
 }
 
 .section-header {
-  max-width: 720px;
+  max-width: 760px;
   margin-bottom: 3rem;
 }
 
@@ -187,11 +187,11 @@
   color: var(--text-muted);
 }
 
-/* Footer */
+/* Footer avec logo ISEN sur fond blanc */
 .footer {
   background: var(--bg-dark);
   color: var(--text-light);
-  padding: 2.5rem 0;
+  padding: 2.75rem 0;
 }
 
 .footer-content {
@@ -199,12 +199,42 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-logo-box {
+  background: #ffffff;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
 }
 
 .footer p {
-  color: #9ca3af;
-  font-size: 0.9rem;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+
+.footer-meta {
+  color: #94a3b8 !important;
+  font-size: 0.82rem !important;
 }
 
 .footer .btn-outline {

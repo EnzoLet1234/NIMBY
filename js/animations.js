@@ -1,12 +1,42 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Barre de progression de lecture
+  // 1. Barre de progression de lecture & bouton dynamique "Remonter en haut"
   const progressBar = document.getElementById("reading-progress");
-  window.addEventListener("scroll", () => {
+  const backToTopBtn = document.getElementById("back-to-top");
+  const ringCircle = backToTopBtn ? backToTopBtn.querySelector(".ring-progress") : null;
+  const ringCircumference = 2 * Math.PI * 21; // r="21" -> ~131.95
+
+  if (ringCircle) {
+    ringCircle.style.strokeDasharray = `${ringCircumference}`;
+    ringCircle.style.strokeDashoffset = `${ringCircumference}`;
+  }
+
+  const updateScrollUI = () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    if (progressBar) progressBar.style.width = `${progress}%`;
-  });
+    const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
+
+    if (progressBar) {
+      progressBar.style.width = `${ratio * 100}%`;
+    }
+
+    if (backToTopBtn) {
+      if (scrollTop > 340) backToTopBtn.classList.add("visible");
+      else backToTopBtn.classList.remove("visible");
+
+      if (ringCircle) {
+        ringCircle.style.strokeDashoffset = `${ringCircumference * (1 - ratio)}`;
+      }
+    }
+  };
+
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   // 2. Scroll Reveal (apparition fluide des éléments)
   const revealObserver = new IntersectionObserver(

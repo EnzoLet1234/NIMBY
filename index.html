@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controverse Guitrancourt — NIMBY et gestion des déchets</title>
+  <title>Guitrancourt : réflexe NIMBY ou territoire saturé ?</title>
 
   <!-- Polices Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,6 +22,7 @@
 <body>
   <!-- Barre de progression de lecture -->
   <div id="reading-progress" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
@@ -37,10 +38,10 @@
       <nav class="nav-menu" id="nav-menu">
         <a href="#territoire" class="nav-link">Territoire</a>
         <a href="#acteurs" class="nav-link">Acteurs</a>
-        <a href="#arene" class="nav-link">Prisme NIMBY</a>
+        <a href="#arene" class="nav-link">Arguments</a>
         <a href="#chronologie" class="nav-link">Chronologie</a>
-        <a href="#glossaire" class="nav-link">Glossaire</a>
-        <a href="#methodologie" class="nav-link">Méthode</a>
+        <a href="#glossaire" class="nav-link">Lexique</a>
+        <a href="#methodologie" class="nav-link">Corpus</a>
       </nav>
     </div>
   </header>
@@ -50,49 +51,65 @@
     <section id="accueil" class="hero">
       <div class="hero-bg-grid" aria-hidden="true"></div>
       <div class="container hero-content">
-        <span class="badge reveal">Étude des controverses • Guitrancourt (78)</span>
+        <span class="badge reveal">Cartographie des controverses • FISA 3 • Équipe 5</span>
         <h1 class="reveal reveal-delay-1">
-          +50 000 t/an de déchets dangereux à Guitrancourt :
-          <span class="highlight">réflexe NIMBY ou saturation territoriale ?</span>
+          Guitrancourt :
+          <span class="highlight">réflexe NIMBY ou territoire saturé ?</span>
         </h1>
         <p class="hero-lead reveal reveal-delay-2">
-          Analyse de la controverse autour du projet d'extension de capacité d'EMTA (Veolia) : hausse du stockage (+50 000 t/an) et nouvelle unité de stabilisation entraînant un passage en Seveso seuil haut, à 500 m d'un village de 646 habitants.
+          Au nom de l'intérêt régional, peut-on concentrer toujours plus de déchets dangereux à Guitrancourt sans sacrifier un territoire qui en porte déjà beaucoup ? Analyse de l'arrêté d'août 2026 autorisant EMTA (Veolia) à passer de 200 000 à 250 000 t/an et à construire une unité provisoire de stabilisation classant le site Seveso seuil haut.
         </p>
 
         <div class="hero-actions reveal reveal-delay-3">
           <a href="#territoire" class="btn btn-primary">Voir l'emprise sur la carte</a>
-          <a href="#arene" class="btn btn-outline">Analyser le prisme NIMBY</a>
+          <a href="#arene" class="btn btn-outline">Explorer les arguments</a>
         </div>
 
-        <!-- Chiffres clés vérifiés -->
+        <!-- Chiffres clés (Dossier 1.5) -->
         <div class="kpi-grid reveal reveal-delay-3">
           <div class="kpi-card">
             <span class="kpi-number stat-number" data-target="646">0</span>
-            <span class="kpi-label">Habitants à Guitrancourt</span>
+            <span class="kpi-label">Habitants à Guitrancourt (Insee • PNR du Vexin)</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-number stat-number" data-target="50000" data-prefix="+" data-suffix=" t/an">0</span>
-            <span class="kpi-label">Hausse ISDD (200k → 250k t/an, max 300k)</span>
+            <span class="kpi-number stat-number" data-target="720000" data-suffix=" t/an">0</span>
+            <span class="kpi-label">Capacité totale autorisée tous déchets (CSS 2025)</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-number stat-number" data-target="50000" data-suffix=" t/an">0</span>
-            <span class="kpi-label">Unité de stabilisation (Seveso seuil haut)</span>
+            <span class="kpi-number stat-number" data-target="250000" data-suffix=" t/an">0</span>
+            <span class="kpi-label">Déchets dangereux autorisés (+25 % en août 2026)</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-number stat-number" data-target="2040">0</span>
-            <span class="kpi-label">Fin d'exploitation autorisée</span>
+            <span class="kpi-number stat-number" data-target="5" data-suffix=" ans max">0</span>
+            <span class="kpi-label">Unité de stabilisation (50 000 t/an • Seveso seuil haut)</span>
           </div>
+        </div>
+
+        <!-- Les 3 sous-questions du dispositif -->
+        <div class="subquestions-grid reveal reveal-delay-3">
+          <article class="subq-card">
+            <span class="subq-tag">Sécurité</span>
+            <p>Les garanties techniques (argile du Sparnacien, drones, « jury de nez ») suffisent-elles à rassurer sur les odeurs, l'eau et le risque Seveso ?</p>
+          </article>
+          <article class="subq-card">
+            <span class="subq-tag">Équité territoriale</span>
+            <p>Pourquoi concentrer cette hausse dans un village rural alors que les déchets viennent de toute l'Île-de-France et du Grand Paris ?</p>
+          </article>
+          <article class="subq-card">
+            <span class="subq-tag">Démocratie</span>
+            <p>Comment arbitrer entre une décision préfectorale prise au nom de la région et l'opposition des élus et habitants du territoire ?</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 2. CARTE DU TERRITOIRE -->
+    <!-- 2. CARTE DU TERRITOIRE (Leaflet conservée intacte) -->
     <section id="territoire" class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">01 • Spatialisation du conflit</span>
           <h2>Le « BackYard » sous tension</h2>
-          <p>Visualisez le site EMTA au cœur de la controverse (+50 000 t/an et Seveso seuil haut) et son cumul avec la carrière voisine d'Heidelberg Materials.</p>
+          <p>Visualisez le site EMTA (exploité depuis 1984, prolongé jusqu'en 2040) et son cumul territorial avec la carrière et le projet d'ISDI voisins d'Heidelberg Materials.</p>
         </div>
 
         <div class="map-wrapper reveal">
@@ -100,7 +117,7 @@
             <div class="map-control-group">
               <h3>Échelle d'observation</h3>
               <div class="map-zoom-btns">
-                <button type="button" class="map-zoom-btn active" data-view="quarry">Carrière & Bourg</button>
+                <button type="button" class="map-zoom-btn active" data-view="quarry">Carrière &amp; Bourg</button>
                 <button type="button" class="map-zoom-btn" data-view="territory">Territoire (Limay–Vexin)</button>
               </div>
             </div>
@@ -114,7 +131,7 @@
             </div>
 
             <div class="map-control-group">
-              <h3>Couches & Emprises</h3>
+              <h3>Couches &amp; Emprises</h3>
               <div class="map-filters">
                 <label class="filter-check filter-check-highlight">
                   <input type="checkbox" class="map-layer-toggle" value="emta" checked />
@@ -135,18 +152,18 @@
                 </label>
                 <label class="filter-check">
                   <input type="checkbox" class="map-layer-toggle" value="bourg" checked />
-                  <span class="dot dot-primary"></span> Bourg & rayons (500 m / 2 km)
+                  <span class="dot dot-primary"></span> Bourg &amp; rayons (500 m / 2 km)
                 </label>
                 <label class="filter-check">
                   <input type="checkbox" class="map-layer-toggle" value="context" checked />
-                  <span class="dot dot-warning"></span> Enjeux eau & sites voisins
+                  <span class="dot dot-warning"></span> Enjeux eau &amp; sites voisins
                 </label>
               </div>
             </div>
 
             <div class="map-legend-box">
               <strong>Cœur de la controverse :</strong>
-              <p>EMTA souhaite stabiliser 50 000 t/an sur place (suite à la saturation de Limay) et porter l'enfouissement à 250 000 t/an en moyenne (300 000 t/an max), sans étendre ses 76 ha.</p>
+              <p>Suite à la saturation de Limay et au plafonnement de Villeparisis (100 000 t/an), EMTA obtient l'autorisation de stabiliser 50 000 t/an sur place (5 ans max) et de porter l'ISDD de 200 000 à 250 000 t/an.</p>
             </div>
           </aside>
 
@@ -160,17 +177,18 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">02 • Réseau sociotechnique</span>
-          <h2>Cartographie des acteurs</h2>
-          <p>Cliquez sur une catégorie pour filtrer, ou sur une fiche pour consulter le rôle et le positionnement de l'acteur.</p>
+          <h2>Acteurs humains &amp; non humains</h2>
+          <p>Deux camps se font face autour du site EMTA, arbitrés par des experts publics et orientés par des « acteurs non humains » (nappe phréatique, argile, menhir classé, directive Seveso). Cliquez sur une fiche pour consulter sa grille complète.</p>
         </div>
 
         <div class="filter-bar reveal" id="actors-filters">
           <button class="filter-btn active" data-category="all">Tous</button>
           <button class="filter-btn" data-category="industriel">Industriels</button>
-          <button class="filter-btn" data-category="etat">État & Régulation</button>
-          <button class="filter-btn" data-category="elu">Élus locaux</button>
+          <button class="filter-btn" data-category="etat">État &amp; Experts publics</button>
+          <button class="filter-btn" data-category="elu">Élus &amp; Patrimoine</button>
           <button class="filter-btn" data-category="civil">Société civile</button>
           <button class="filter-btn" data-category="media">Médias</button>
+          <button class="filter-btn" data-category="non-humain">Acteurs non humains</button>
         </div>
 
         <div class="actors-grid" id="actors-grid">
@@ -179,13 +197,13 @@
       </div>
     </section>
 
-    <!-- 4. ARÈNE DES ARGUMENTS & DÉCONSTRUCTION DU NIMBY -->
+    <!-- 4. ARÈNE DES ARGUMENTS & ANALYSE -->
     <section id="arene" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">03 • Cœur analytique</span>
-          <h2>L'arène des arguments : au-delà du NIMBY</h2>
-          <p>Confrontation des registres de justification selon les axes de la controverse.</p>
+          <span class="section-tag">03 • Enjeux &amp; Arguments</span>
+          <h2>L'arène des arguments : deux cadrages qui s'opposent</h2>
+          <p>EMTA et l'État cadrent le débat comme technique et réglementaire (conformité, besoin régional). Les riverains le recadrent comme territorial et démocratique (cumul, équité). Explorez les 7 enjeux du dossier.</p>
         </div>
 
         <div class="arena-tabs reveal" id="arena-tabs">
@@ -196,28 +214,40 @@
           <!-- Comparaison face-à-face injectée via js/main.js -->
         </div>
 
-        <!-- Encart théorique NIMBY -> NIABY -->
+        <!-- Analyse sociologique (Dossier section 6 & Conclusion) -->
         <div class="theory-banner reveal">
-          <div class="theory-badge">Cadre théorique</div>
+          <div class="theory-badge">Analyse sociologique • Dossier section 6</div>
           <div class="theory-text">
-            <h3>Du NIMBY au NIABY et à la justice environnementale</h3>
-            <p>Espace prévu pour votre analyse sociologique : comment l'étiquette « NIMBY » sert à délégitimer une opposition locale, et comment les habitants répondent en invoquant le cumul des nuisances et la solidarité territoriale.</p>
+            <h3>Une controverse, pas un simple réflexe NIMBY</h3>
+            <p>
+              Les sociologues montrent que l'étiquette « NIMBY » sert souvent moins à décrire une opposition qu'à la disqualifier comme égoïste (Jobert, 1998 ; Trom, 1999). Or à Guitrancourt, le conflit illustre ce que Lolive (1997) nomme une <strong>« montée en généralité »</strong> : partis d'une gêne locale (odeurs H₂S, peur pour la nappe), les habitants posent la question de la justice entre territoires.
+            </p>
+            <p style="margin-top: 0.75rem;">
+              On retrouve également la <strong>« résistance éclairée »</strong> (Sébastien, 2013) : en se formant aux dossiers techniques et en s'alliant aux élus (élection de N. Regnault en mars 2026) et aux réserves des experts (ARS, MRAe, ABF), les riverains deviennent des interlocuteurs incontournables. Le NIMBY est le point de départ du conflit, pas sa nature : la vraie question est désormais <em>« combien un même territoire peut-il porter, et qui en décide ? »</em>.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. CHRONOLOGIE -->
+    <!-- 5. CHRONOLOGIE & FRONTS OUVERTS -->
     <section id="chronologie" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">04 • Dynamique temporelle</span>
-          <h2>Chronologie d'une escalade</h2>
-          <p>Les étapes clés qui ont transformé un dossier technique ICPE en controverse médiatique et politique.</p>
+          <h2>Chronologie et déplacement des blocages</h2>
+          <p>D'une décharge ouverte en 1984 qui devait fermer en 2008 jusqu'aux bras de fer juridiques et fonciers de l'automne 2026.</p>
         </div>
 
         <div class="timeline" id="timeline-container">
           <!-- Injecté dynamiquement via js/main.js -->
+        </div>
+
+        <div class="fronts-block reveal">
+          <h3 class="fronts-title">Après l'arrêté d'août 2026, trois fronts restent ouverts</h3>
+          <div class="fronts-grid" id="fronts-grid">
+            <!-- Injecté dynamiquement via js/main.js -->
+          </div>
         </div>
       </div>
     </section>
@@ -227,12 +257,12 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="section-tag">05 • Décoder l'expertise</span>
-          <h2>Glossaire de la controverse</h2>
-          <p>La technicité du droit environnemental crée une asymétrie d'information. Recherchez un sigle pour le décrypter.</p>
+          <h2>Lexique de la controverse</h2>
+          <p>La technicité du droit des installations classées crée une asymétrie d'information. Recherchez un terme pour le décrypter.</p>
         </div>
 
         <div class="search-box reveal">
-          <input type="search" id="glossary-search" placeholder="Rechercher un terme (ex: ISDD, Seveso, REFIOM, SAFER...)" aria-label="Rechercher dans le glossaire" />
+          <input type="search" id="glossary-search" placeholder="Rechercher un terme (ex: NIMBY, ISDD, Seveso, REFIOM, Lixiviats, Sparnacien, SAFER...)" aria-label="Rechercher dans le lexique" />
         </div>
 
         <div class="glossary-grid" id="glossary-grid">
@@ -241,45 +271,64 @@
       </div>
     </section>
 
-    <!-- 7. MÉTHODOLOGIE & SOURCES -->
+    <!-- 7. CORPUS, CITATIONS & MÉTHODOLOGIE -->
     <section id="methodologie" class="section section-alt">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">06 • Démarche d'enquête</span>
-          <h2>Méthodologie & Corpus</h2>
-          <p>Synthèse des sources mobilisées pour cartographier cette controverse sans parti pris.</p>
+          <span class="section-tag">06 • Corpus &amp; Sources</span>
+          <h2>Méthodologie, bibliographie et citations sourcées</h2>
+          <p>Synthèse des sources scientifiques, officielles et médiatiques mobilisées pour cartographier cette controverse selon la grille de Michel Callon.</p>
         </div>
 
         <div class="method-grid reveal">
           <article class="method-card">
-            <h3>1. Corpus administratif</h3>
-            <p>Registres de consultations publiques, arrêtés préfectoraux, avis de la MRAe, fiches Géorisques et rapports de la DRIEAT.</p>
+            <h3>1. Sources scientifiques</h3>
+            <p>Michel Callon (sociologie des controverses, cadrages), A. Jobert (1998), D. Trom (1999), J. Lolive (1997, montée en généralité), L. Sébastien (2013, 2019, résistance éclairée), HAL (2010).</p>
           </article>
           <article class="method-card">
-            <h3>2. Corpus médiatique & associatif</h3>
-            <p>Articles de presse (Reporterre, presse locale), communiqués des collectivités, publications d'ANGE et des industriels.</p>
+            <h3>2. Sources officielles &amp; techniques</h3>
+            <p>Arrêté et communiqué de la Préfecture des Yvelines (7/10 août 2026), CSS EMTA / DRIEAT (2024–2025), PRPGD Île-de-France, avis MRAe (2025), Géorisques, question écrite AN n° 12494, délibération municipale (5 fév. 2026).</p>
           </article>
           <article class="method-card">
-            <h3>3. Grille d'analyse NIMBY</h3>
-            <p>Croisement des échelles géographiques, des rapports de pouvoir procéduraux et des arguments sanitaires/économiques.</p>
+            <h3>3. Corpus presse &amp; associatif</h3>
+            <p><em>Reporterre</em> (22 juil. 2026), <em>Infos Yvelines</em> (11 août), <em>tv78</em> &amp; <em>SPI Vallée de Seine</em> (12 août), <em>Le Parisien</em> (25 août), <em>Sud Radio</em>, <em>Le Courrier de Mantes</em> (sept./oct. 2026), <em>Le Chiffon</em>, communiqués d'ANGE.</p>
           </article>
+        </div>
+
+        <div class="citations-block reveal">
+          <h3 class="fronts-title">Verbatim clés issus du dossier</h3>
+          <div class="citations-grid" id="citations-grid">
+            <!-- Injecté dynamiquement via js/main.js -->
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-  <div class="container footer-content">
-    <div style="display: flex; align-items: center; gap: 1rem;">
-      <img src="assets/logo_isen.png" alt="Logo ISEN" style="height: 40px; width: auto;" />
-      <div>
-        <strong>Étude des controverses — Guitrancourt</strong>
-        <p>Projet universitaire • Thème principal : NIMBY &amp; gestion des déchets.</p>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo-box">
+          <img src="assets/logo_isen.png" alt="Logo ISEN Ouest" class="footer-logo" />
+        </div>
+        <div>
+          <strong>Guitrancourt : réflexe NIMBY ou territoire saturé ?</strong>
+          <p>Équipe 5 : Adèle Le Tily, Noé Talibart, Brendan Crenn, Brieuc Boutruche, Enzo Letaillandier</p>
+          <p class="footer-meta">ISEN Ouest, campus de Brest • Module Cartographie des controverses (FISA 3) • Encadrants : Larissa Fontes, Manuel Irles, Aymeric Poulain-Maubant • Remise : 18 déc. 2026</p>
+        </div>
       </div>
+      <a href="#accueil" class="btn btn-outline btn-sm">Haut de page ↑</a>
     </div>
-    <a href="#accueil" class="btn btn-outline btn-sm">Haut de page ↑</a>
-  </div>
-</footer>
+  </footer>
+
+  <!-- Bouton dynamique "Remonter en haut" avec anneau de progression -->
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Remonter en haut de la page" title="Remonter en haut">
+    <svg class="back-to-top-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring-bg" cx="24" cy="24" r="21"></circle>
+      <circle class="ring-progress" cx="24" cy="24" r="21"></circle>
+    </svg>
+    <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+  </button>
 
   <!-- Modale de détail pour les acteurs -->
   <div class="modal-overlay" id="actor-modal" aria-hidden="true">
@@ -289,15 +338,16 @@
       <h3 id="modal-actor-name"></h3>
       <p class="modal-role" id="modal-actor-role"></p>
       <div class="modal-body">
-        <h4>Positionnement face au projet</h4>
+        <h4>Positionnement</h4>
         <p id="modal-actor-stance"></p>
-        <h4>Arguments clés / Moyens d'action</h4>
+        <h4>Rôle &amp; arguments dans la controverse</h4>
         <p id="modal-actor-details"></p>
+        <div class="modal-meta-grid" id="modal-actor-meta"></div>
       </div>
     </div>
   </div>
 
-  <!-- Scripts (ordre important : pas de type="module" pour fonctionner directement en local file://) -->
+  <!-- Scripts (sans type="module" pour fonctionner directement en local file://) -->
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/animations.js"></script>
